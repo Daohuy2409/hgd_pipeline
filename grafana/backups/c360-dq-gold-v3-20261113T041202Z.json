@@ -1,0 +1,1161 @@
+{
+  "meta": {
+    "type": "db",
+    "canSave": true,
+    "canEdit": true,
+    "canAdmin": true,
+    "canStar": true,
+    "canDelete": true,
+    "slug": "c360-gold-c2b7-chat-luong-du-lieu",
+    "url": "/d/c360-dq-gold/c360-gold-c2b7-chat-luong-du-lieu",
+    "expires": "0001-01-01T00:00:00Z",
+    "created": "2026-11-13T03:23:23Z",
+    "updated": "2026-11-13T04:07:02Z",
+    "updatedBy": "admin",
+    "createdBy": "admin",
+    "version": 3,
+    "hasAcl": false,
+    "isFolder": false,
+    "apiVersion": "v0alpha1",
+    "folderId": 0,
+    "folderUid": "",
+    "folderTitle": "General",
+    "folderUrl": "",
+    "provisioned": false,
+    "provisionedExternalId": "",
+    "annotationsPermissions": {
+      "dashboard": {
+        "canAdd": true,
+        "canEdit": true,
+        "canDelete": true
+      }
+    }
+  },
+  "dashboard": {
+    "annotations": {
+      "list": [
+        {
+          "builtIn": 1,
+          "datasource": {
+            "type": "grafana",
+            "uid": "-- Grafana --"
+          },
+          "enable": true,
+          "hide": true,
+          "iconColor": "rgba(0, 211, 255, 1)",
+          "name": "Annotations & Alerts",
+          "type": "dashboard"
+        }
+      ]
+    },
+    "description": "Dashboard theo dõi độ sạch dữ liệu và 9 nhóm DQ_FLAGS trên toàn quốc hoặc theo tỉnh/thành phố. Tổng nhóm lỗi không phải số bản ghi duy nhất vì một bản ghi có thể mang nhiều cờ lỗi.",
+    "editable": true,
+    "fiscalYearStartMonth": 0,
+    "graphTooltip": 1,
+    "id": 4389640854945792,
+    "links": [
+      {
+        "asDropdown": false,
+        "icon": "dashboard",
+        "includeVars": true,
+        "keepTime": true,
+        "targetBlank": false,
+        "title": "Thông tin cá nhân",
+        "tooltip": "Nhân khẩu, định danh và địa bàn",
+        "type": "link",
+        "url": "/d/adrnk99/thong-tin-ca-nhan-gold"
+      },
+      {
+        "asDropdown": false,
+        "icon": "check-circle",
+        "includeVars": true,
+        "keepTime": true,
+        "targetBlank": false,
+        "title": "Chất lượng dữ liệu",
+        "tooltip": "DQ flags, tỷ lệ sạch và xếp hạng địa bàn",
+        "type": "link",
+        "url": "/d/c360-dq-gold/chat-luong-du-lieu-c360"
+      },
+      {
+        "asDropdown": false,
+        "icon": "heartbeat",
+        "includeVars": false,
+        "keepTime": true,
+        "targetBlank": false,
+        "title": "Giám sát đồng bộ",
+        "tooltip": "Queue, micro-batch và đối soát ba tầng",
+        "type": "link",
+        "url": "/d/c360-sync-gold/giam-sat-dong-bo-c360"
+      }
+    ],
+    "liveNow": false,
+    "panels": [
+      {
+        "collapsed": false,
+        "gridPos": {
+          "h": 1,
+          "w": 24,
+          "x": 0,
+          "y": 0
+        },
+        "id": 300,
+        "title": "Tổng quan chất lượng dữ liệu",
+        "type": "row"
+      },
+      {
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "ag44vd5cvssu8a"
+        },
+        "description": "Mẫu số đánh giá DQ trong phạm vi đang chọn.",
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "fixedColor": "#2563EB",
+              "mode": "fixedColor"
+            },
+            "decimals": 0,
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "#2563EB",
+                  "value": null
+                }
+              ]
+            },
+            "unit": "locale"
+          }
+        },
+        "gridPos": {
+          "h": 4,
+          "w": 6,
+          "x": 0,
+          "y": 1
+        },
+        "id": 311,
+        "options": {
+          "colorMode": "value",
+          "graphMode": "none",
+          "justifyMode": "auto",
+          "orientation": "horizontal",
+          "percentChangeColorMode": "standard",
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "showPercentChange": false,
+          "textMode": "auto",
+          "wideLayout": true
+        },
+        "pluginVersion": "13.0.2",
+        "targets": [
+          {
+            "dataset": "datahub",
+            "datasource": {
+              "type": "grafana-postgresql-datasource",
+              "uid": "ag44vd5cvssu8a"
+            },
+            "editorMode": "code",
+            "format": "table",
+            "rawQuery": true,
+            "rawSql": "WITH scope AS (\n  SELECT\n    CASE WHEN '$ma_tinh' = 'ALL' THEN k.tong_so_nguoi ELSE COALESCE(t.tong_so_cong_dan, 0) END AS tong_so,\n    CASE WHEN '$ma_tinh' = 'ALL' THEN k.so_sach_hoan_toan ELSE COALESCE(t.so_sach_hoan_toan, 0) END AS sach,\n    CASE WHEN '$ma_tinh' = 'ALL' THEN k.so_co_loi ELSE COALESCE(t.so_co_loi, 0) END AS co_loi\n  FROM c360.bi_kpi_tong_hop k\n  LEFT JOIN c360.bi_chat_luong_theo_tinh t ON t.ma_tinh = '$ma_tinh'\n)\nSELECT tong_so AS value FROM scope;",
+            "refId": "A"
+          }
+        ],
+        "title": "Tổng số bản ghi",
+        "type": "stat"
+      },
+      {
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "ag44vd5cvssu8a"
+        },
+        "description": "Bản ghi không có DQ_FLAGS.",
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "fixedColor": "#0F766E",
+              "mode": "fixedColor"
+            },
+            "decimals": 0,
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "#0F766E",
+                  "value": null
+                }
+              ]
+            },
+            "unit": "locale"
+          }
+        },
+        "gridPos": {
+          "h": 4,
+          "w": 6,
+          "x": 6,
+          "y": 1
+        },
+        "id": 312,
+        "options": {
+          "colorMode": "value",
+          "graphMode": "none",
+          "justifyMode": "auto",
+          "orientation": "horizontal",
+          "percentChangeColorMode": "standard",
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "showPercentChange": false,
+          "textMode": "auto",
+          "wideLayout": true
+        },
+        "pluginVersion": "13.0.2",
+        "targets": [
+          {
+            "dataset": "datahub",
+            "datasource": {
+              "type": "grafana-postgresql-datasource",
+              "uid": "ag44vd5cvssu8a"
+            },
+            "editorMode": "code",
+            "format": "table",
+            "rawQuery": true,
+            "rawSql": "WITH scope AS (\n  SELECT\n    CASE WHEN '$ma_tinh' = 'ALL' THEN k.tong_so_nguoi ELSE COALESCE(t.tong_so_cong_dan, 0) END AS tong_so,\n    CASE WHEN '$ma_tinh' = 'ALL' THEN k.so_sach_hoan_toan ELSE COALESCE(t.so_sach_hoan_toan, 0) END AS sach,\n    CASE WHEN '$ma_tinh' = 'ALL' THEN k.so_co_loi ELSE COALESCE(t.so_co_loi, 0) END AS co_loi\n  FROM c360.bi_kpi_tong_hop k\n  LEFT JOIN c360.bi_chat_luong_theo_tinh t ON t.ma_tinh = '$ma_tinh'\n)\nSELECT sach AS value FROM scope;",
+            "refId": "A"
+          }
+        ],
+        "title": "Dữ liệu sạch",
+        "type": "stat"
+      },
+      {
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "ag44vd5cvssu8a"
+        },
+        "description": "Bản ghi có ít nhất một DQ_FLAG.",
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "fixedColor": "#DC2626",
+              "mode": "fixedColor"
+            },
+            "decimals": 0,
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "#DC2626",
+                  "value": null
+                }
+              ]
+            },
+            "unit": "locale"
+          }
+        },
+        "gridPos": {
+          "h": 4,
+          "w": 6,
+          "x": 12,
+          "y": 1
+        },
+        "id": 313,
+        "options": {
+          "colorMode": "value",
+          "graphMode": "none",
+          "justifyMode": "auto",
+          "orientation": "horizontal",
+          "percentChangeColorMode": "standard",
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "showPercentChange": false,
+          "textMode": "auto",
+          "wideLayout": true
+        },
+        "pluginVersion": "13.0.2",
+        "targets": [
+          {
+            "dataset": "datahub",
+            "datasource": {
+              "type": "grafana-postgresql-datasource",
+              "uid": "ag44vd5cvssu8a"
+            },
+            "editorMode": "code",
+            "format": "table",
+            "rawQuery": true,
+            "rawSql": "WITH scope AS (\n  SELECT\n    CASE WHEN '$ma_tinh' = 'ALL' THEN k.tong_so_nguoi ELSE COALESCE(t.tong_so_cong_dan, 0) END AS tong_so,\n    CASE WHEN '$ma_tinh' = 'ALL' THEN k.so_sach_hoan_toan ELSE COALESCE(t.so_sach_hoan_toan, 0) END AS sach,\n    CASE WHEN '$ma_tinh' = 'ALL' THEN k.so_co_loi ELSE COALESCE(t.so_co_loi, 0) END AS co_loi\n  FROM c360.bi_kpi_tong_hop k\n  LEFT JOIN c360.bi_chat_luong_theo_tinh t ON t.ma_tinh = '$ma_tinh'\n)\nSELECT co_loi AS value FROM scope;",
+            "refId": "A"
+          }
+        ],
+        "title": "Bản ghi có lỗi",
+        "type": "stat"
+      },
+      {
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "ag44vd5cvssu8a"
+        },
+        "description": "Dữ liệu sạch / tổng số bản ghi trong phạm vi đang chọn.",
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "thresholds"
+            },
+            "decimals": 2,
+            "max": 100,
+            "min": 0,
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "#DC2626",
+                  "value": null
+                },
+                {
+                  "color": "#F59E0B",
+                  "value": 90
+                },
+                {
+                  "color": "#16A34A",
+                  "value": 98
+                }
+              ]
+            },
+            "unit": "percent"
+          }
+        },
+        "gridPos": {
+          "h": 4,
+          "w": 6,
+          "x": 18,
+          "y": 1
+        },
+        "id": 314,
+        "options": {
+          "colorMode": "value",
+          "graphMode": "none",
+          "justifyMode": "auto",
+          "orientation": "horizontal",
+          "percentChangeColorMode": "standard",
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "showPercentChange": false,
+          "textMode": "auto",
+          "wideLayout": true
+        },
+        "pluginVersion": "13.0.2",
+        "targets": [
+          {
+            "dataset": "datahub",
+            "datasource": {
+              "type": "grafana-postgresql-datasource",
+              "uid": "ag44vd5cvssu8a"
+            },
+            "editorMode": "code",
+            "format": "table",
+            "rawQuery": true,
+            "rawSql": "WITH scope AS (\n  SELECT\n    CASE WHEN '$ma_tinh' = 'ALL' THEN k.tong_so_nguoi ELSE COALESCE(t.tong_so_cong_dan, 0) END AS tong_so,\n    CASE WHEN '$ma_tinh' = 'ALL' THEN k.so_sach_hoan_toan ELSE COALESCE(t.so_sach_hoan_toan, 0) END AS sach,\n    CASE WHEN '$ma_tinh' = 'ALL' THEN k.so_co_loi ELSE COALESCE(t.so_co_loi, 0) END AS co_loi\n  FROM c360.bi_kpi_tong_hop k\n  LEFT JOIN c360.bi_chat_luong_theo_tinh t ON t.ma_tinh = '$ma_tinh'\n)\nSELECT ROUND(sach * 100.0 / NULLIF(tong_so, 0), 2)::double precision AS value FROM scope;",
+            "refId": "A"
+          }
+        ],
+        "title": "Tỷ lệ dữ liệu sạch",
+        "type": "stat"
+      },
+      {
+        "collapsed": false,
+        "gridPos": {
+          "h": 1,
+          "w": 24,
+          "x": 0,
+          "y": 5
+        },
+        "id": 320,
+        "title": "Phân tích lỗi theo địa bàn",
+        "type": "row"
+      },
+      {
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "ag44vd5cvssu8a"
+        },
+        "description": "Áp dụng phạm vi địa bàn đang chọn.",
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              }
+            },
+            "decimals": 0,
+            "unit": "locale"
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Dữ liệu sạch"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "#0F766E",
+                    "mode": "fixed"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Có lỗi DQ"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "#DC2626",
+                    "mode": "fixed"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 8,
+          "x": 0,
+          "y": 6
+        },
+        "id": 301,
+        "options": {
+          "displayLabels": [
+            "percent"
+          ],
+          "legend": {
+            "displayMode": "table",
+            "placement": "bottom",
+            "showLegend": true,
+            "values": [
+              "value",
+              "percent"
+            ]
+          },
+          "pieType": "donut",
+          "reduceOptions": {
+            "calcs": [],
+            "fields": "",
+            "values": true
+          },
+          "sort": "desc",
+          "tooltip": {
+            "hideZeros": false,
+            "mode": "single",
+            "sort": "none"
+          }
+        },
+        "pluginVersion": "13.0.2",
+        "targets": [
+          {
+            "dataset": "datahub",
+            "datasource": {
+              "type": "grafana-postgresql-datasource",
+              "uid": "ag44vd5cvssu8a"
+            },
+            "editorMode": "code",
+            "format": "table",
+            "rawQuery": true,
+            "rawSql": "WITH scope AS (\n  SELECT\n    CASE WHEN '$ma_tinh' = 'ALL' THEN k.tong_so_nguoi ELSE COALESCE(t.tong_so_cong_dan, 0) END AS tong_so,\n    CASE WHEN '$ma_tinh' = 'ALL' THEN k.so_sach_hoan_toan ELSE COALESCE(t.so_sach_hoan_toan, 0) END AS sach,\n    CASE WHEN '$ma_tinh' = 'ALL' THEN k.so_co_loi ELSE COALESCE(t.so_co_loi, 0) END AS co_loi\n  FROM c360.bi_kpi_tong_hop k\n  LEFT JOIN c360.bi_chat_luong_theo_tinh t ON t.ma_tinh = '$ma_tinh'\n)\nSELECT 'Dữ liệu sạch' AS trang_thai, sach AS so_ban_ghi FROM scope\nUNION ALL SELECT 'Có lỗi DQ', co_loi FROM scope;",
+            "refId": "A"
+          }
+        ],
+        "title": "Dữ liệu sạch và có lỗi · ${ma_tinh:text}",
+        "type": "piechart"
+      },
+      {
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "ag44vd5cvssu8a"
+        },
+        "description": "Mỗi bản ghi có thể mang nhiều DQ_FLAGS, vì vậy tổng nhóm lỗi có thể lớn hơn số bản ghi lỗi.",
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "fixedColor": "#2563EB",
+              "mode": "fixedColor"
+            },
+            "custom": {
+              "axisBorderShow": false,
+              "axisCenteredZero": false,
+              "axisColorMode": "text",
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "fillOpacity": 85,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "lineWidth": 1,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "decimals": 1,
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "#16A34A",
+                  "value": 0
+                }
+              ]
+            },
+            "unit": "short"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 16,
+          "x": 8,
+          "y": 6
+        },
+        "id": 302,
+        "options": {
+          "barRadius": 0.08,
+          "barWidth": 0.72,
+          "fullHighlight": false,
+          "groupWidth": 0.72,
+          "legend": {
+            "calcs": [],
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": false
+          },
+          "orientation": "horizontal",
+          "showValue": "always",
+          "stacking": "none",
+          "tooltip": {
+            "hideZeros": false,
+            "mode": "multi",
+            "sort": "desc"
+          },
+          "xTickLabelRotation": 0,
+          "xTickLabelSpacing": 0
+        },
+        "pluginVersion": "13.0.2",
+        "targets": [
+          {
+            "dataset": "datahub",
+            "datasource": {
+              "type": "grafana-postgresql-datasource",
+              "uid": "ag44vd5cvssu8a"
+            },
+            "editorMode": "code",
+            "format": "table",
+            "rawQuery": true,
+            "rawSql": "SELECT ten_loi AS \"Nhóm lỗi chất lượng\", so_ban_ghi AS \"Số bản ghi\"\nFROM c360.bi_chat_luong_tong_quan\nWHERE '$ma_tinh' = 'ALL'\nUNION ALL\nSELECT v.ten_loi, v.so_ban_ghi\nFROM c360.bi_chat_luong_theo_tinh b\nCROSS JOIN LATERAL (\n  VALUES\n    ('Xã thường trú không có trong danh mục', b.loi_xa_khong_map),\n    ('Xã mơ hồ sau sáp nhập', b.loi_xa_mo_ho),\n    ('Tỉnh thường trú lệch xã', b.loi_tinh_lech_xa),\n    ('Tỉnh thường trú không có trong danh mục', b.loi_tinh_khong_map),\n    ('Thiếu CCCD 12 số', b.loi_cccd_thieu_12),\n    ('Số điện thoại không hợp lệ', b.loi_phone),\n    ('Quốc tịch không có trong danh mục', b.loi_quoc_tich),\n    ('Ngày sinh không hợp lệ', b.loi_ngay_sinh),\n    ('Dân tộc không có trong danh mục', b.loi_dan_toc)\n) AS v(ten_loi, so_ban_ghi)\nWHERE '$ma_tinh' <> 'ALL' AND b.ma_tinh = '$ma_tinh'\nORDER BY 2 DESC;",
+            "refId": "A"
+          }
+        ],
+        "title": "Cơ cấu 9 nhóm lỗi · ${ma_tinh:text}",
+        "type": "barchart"
+      },
+      {
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "ag44vd5cvssu8a"
+        },
+        "description": "Khi chọn một tỉnh, chỉ hiển thị tỉnh đó; chọn Toàn quốc để so sánh tất cả địa bàn.",
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "thresholds"
+            },
+            "decimals": 2,
+            "max": 100,
+            "min": 0,
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "#16A34A",
+                  "value": 0
+                },
+                {
+                  "color": "#F59E0B",
+                  "value": 25
+                },
+                {
+                  "color": "#DC2626",
+                  "value": 60
+                }
+              ]
+            },
+            "unit": "percent"
+          }
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 24,
+          "x": 0,
+          "y": 14
+        },
+        "id": 303,
+        "options": {
+          "displayMode": "gradient",
+          "legend": {
+            "calcs": [],
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": false
+          },
+          "maxVizHeight": 300,
+          "minVizHeight": 10,
+          "minVizWidth": 0,
+          "namePlacement": "left",
+          "orientation": "horizontal",
+          "reduceOptions": {
+            "calcs": [],
+            "fields": "",
+            "values": true
+          },
+          "showUnfilled": true,
+          "sizing": "auto",
+          "valueMode": "color"
+        },
+        "pluginVersion": "13.0.2",
+        "targets": [
+          {
+            "dataset": "datahub",
+            "datasource": {
+              "type": "grafana-postgresql-datasource",
+              "uid": "ag44vd5cvssu8a"
+            },
+            "editorMode": "code",
+            "format": "table",
+            "rawQuery": true,
+            "rawSql": "SELECT\n  ten_tinh,\n  ROUND(so_co_loi * 100.0 / NULLIF(tong_so_cong_dan, 0), 2)::double precision AS \"Tỷ lệ lỗi (%)\"\nFROM c360.bi_chat_luong_theo_tinh\nWHERE '$ma_tinh' = 'ALL' OR ma_tinh = '$ma_tinh'\nORDER BY 2 DESC;",
+            "refId": "A"
+          }
+        ],
+        "title": "Xếp hạng tỷ lệ lỗi theo tỉnh/thành phố",
+        "type": "bargauge"
+      },
+      {
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "ag44vd5cvssu8a"
+        },
+        "description": "Chi tiết số bản ghi theo từng nhóm lỗi DQ; có thể lọc theo địa bàn.",
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "thresholds"
+            },
+            "custom": {
+              "align": "auto",
+              "cellOptions": {
+                "type": "auto"
+              },
+              "filterable": true,
+              "footer": {
+                "reducers": []
+              },
+              "inspect": false
+            },
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "text",
+                  "value": 0
+                }
+              ]
+            }
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Tỉnh / Thành phố"
+              },
+              "properties": [
+                {
+                  "id": "custom.width",
+                  "value": 180
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Tỷ lệ lỗi (%)"
+              },
+              "properties": [
+                {
+                  "id": "unit",
+                  "value": "percent"
+                },
+                {
+                  "id": "decimals",
+                  "value": 2
+                },
+                {
+                  "id": "min",
+                  "value": 0
+                },
+                {
+                  "id": "max",
+                  "value": 100
+                },
+                {
+                  "id": "custom.width",
+                  "value": 145
+                },
+                {
+                  "id": "thresholds",
+                  "value": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "color": "#16A34A",
+                        "value": 0
+                      },
+                      {
+                        "color": "#F59E0B",
+                        "value": 25
+                      },
+                      {
+                        "color": "#DC2626",
+                        "value": 60
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "custom.cellOptions",
+                  "value": {
+                    "mode": "gradient",
+                    "type": "gauge"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Tổng CD"
+              },
+              "properties": [
+                {
+                  "id": "unit",
+                  "value": "locale"
+                },
+                {
+                  "id": "decimals",
+                  "value": 0
+                },
+                {
+                  "id": "custom.width",
+                  "value": 105
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Sạch"
+              },
+              "properties": [
+                {
+                  "id": "unit",
+                  "value": "locale"
+                },
+                {
+                  "id": "decimals",
+                  "value": 0
+                },
+                {
+                  "id": "custom.width",
+                  "value": 100
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Có lỗi"
+              },
+              "properties": [
+                {
+                  "id": "unit",
+                  "value": "locale"
+                },
+                {
+                  "id": "decimals",
+                  "value": 0
+                },
+                {
+                  "id": "custom.width",
+                  "value": 100
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Tỉnh lệch xã"
+              },
+              "properties": [
+                {
+                  "id": "unit",
+                  "value": "locale"
+                },
+                {
+                  "id": "decimals",
+                  "value": 0
+                },
+                {
+                  "id": "custom.width",
+                  "value": 105
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Xã K.Map"
+              },
+              "properties": [
+                {
+                  "id": "unit",
+                  "value": "locale"
+                },
+                {
+                  "id": "decimals",
+                  "value": 0
+                },
+                {
+                  "id": "custom.width",
+                  "value": 95
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Thiếu CCCD 12"
+              },
+              "properties": [
+                {
+                  "id": "unit",
+                  "value": "locale"
+                },
+                {
+                  "id": "decimals",
+                  "value": 0
+                },
+                {
+                  "id": "custom.width",
+                  "value": 115
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Lỗi SĐT"
+              },
+              "properties": [
+                {
+                  "id": "unit",
+                  "value": "locale"
+                },
+                {
+                  "id": "decimals",
+                  "value": 0
+                },
+                {
+                  "id": "custom.width",
+                  "value": 95
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Lỗi Ngày sinh"
+              },
+              "properties": [
+                {
+                  "id": "unit",
+                  "value": "locale"
+                },
+                {
+                  "id": "decimals",
+                  "value": 0
+                },
+                {
+                  "id": "custom.width",
+                  "value": 110
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Xã mơ hồ"
+              },
+              "properties": [
+                {
+                  "id": "unit",
+                  "value": "locale"
+                },
+                {
+                  "id": "decimals",
+                  "value": 0
+                },
+                {
+                  "id": "custom.width",
+                  "value": 95
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Quốc tịch"
+              },
+              "properties": [
+                {
+                  "id": "unit",
+                  "value": "locale"
+                },
+                {
+                  "id": "decimals",
+                  "value": 0
+                },
+                {
+                  "id": "custom.width",
+                  "value": 95
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Tỉnh K.Map"
+              },
+              "properties": [
+                {
+                  "id": "unit",
+                  "value": "locale"
+                },
+                {
+                  "id": "decimals",
+                  "value": 0
+                },
+                {
+                  "id": "custom.width",
+                  "value": 95
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Dân tộc"
+              },
+              "properties": [
+                {
+                  "id": "unit",
+                  "value": "locale"
+                },
+                {
+                  "id": "decimals",
+                  "value": 0
+                },
+                {
+                  "id": "custom.width",
+                  "value": 85
+                }
+              ]
+            }
+          ]
+        },
+        "gridPos": {
+          "h": 10,
+          "w": 24,
+          "x": 0,
+          "y": 22
+        },
+        "id": 304,
+        "options": {
+          "cellHeight": "sm",
+          "showHeader": true
+        },
+        "pluginVersion": "13.0.2",
+        "targets": [
+          {
+            "dataset": "datahub",
+            "datasource": {
+              "type": "grafana-postgresql-datasource",
+              "uid": "ag44vd5cvssu8a"
+            },
+            "editorMode": "code",
+            "format": "table",
+            "rawQuery": true,
+            "rawSql": "SELECT\n  ten_tinh AS \"Tỉnh / Thành phố\",\n  tong_so_cong_dan AS \"Tổng công dân\",\n  so_sach_hoan_toan AS \"Dữ liệu sạch\",\n  so_co_loi AS \"Có lỗi\",\n  ROUND(so_co_loi * 100.0 / NULLIF(tong_so_cong_dan, 0), 2)::double precision AS \"Tỷ lệ lỗi (%)\",\n  loi_tinh_lech_xa AS \"Tỉnh lệch xã\",\n  loi_xa_khong_map AS \"Xã không map\",\n  loi_cccd_thieu_12 AS \"Thiếu CCCD 12\",\n  loi_phone AS \"Lỗi SĐT\",\n  loi_ngay_sinh AS \"Lỗi ngày sinh\",\n  loi_xa_mo_ho AS \"Xã mơ hồ\",\n  loi_quoc_tich AS \"Quốc tịch\",\n  loi_tinh_khong_map AS \"Tỉnh không map\",\n  loi_dan_toc AS \"Dân tộc\"\nFROM c360.bi_chat_luong_theo_tinh\nWHERE '$ma_tinh' = 'ALL' OR ma_tinh = '$ma_tinh'\nORDER BY \"Tỷ lệ lỗi (%)\" DESC;",
+            "refId": "A"
+          }
+        ],
+        "title": "Ma trận chi tiết lỗi theo tỉnh/thành phố",
+        "type": "table"
+      }
+    ],
+    "preload": false,
+    "refresh": "1m",
+    "schemaVersion": 42,
+    "tags": [
+      "c360",
+      "gold",
+      "data-quality",
+      "dq"
+    ],
+    "templating": {
+      "list": [
+        {
+          "allowCustomValue": true,
+          "current": {
+            "selected": true,
+            "text": "Toàn quốc",
+            "value": "ALL"
+          },
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "ag44vd5cvssu8a"
+          },
+          "definition": "SELECT ten_tinh AS __text, ma_tinh AS __value\r\nFROM c360.bi_dia_ban_tinh\r\nORDER BY so_thuong_tru DESC;",
+          "description": "Chọn Toàn quốc hoặc một tỉnh/thành phố để lọc các chỉ tiêu có hỗ trợ địa bàn.",
+          "hide": 0,
+          "includeAll": false,
+          "label": "Phạm vi địa bàn",
+          "multi": false,
+          "name": "ma_tinh",
+          "options": [],
+          "query": {
+            "dataset": "datahub",
+            "editorMode": "code",
+            "format": "table",
+            "meta": {
+              "textField": "__text",
+              "valueField": "__value"
+            },
+            "query": "SELECT ten_tinh AS __text, ma_tinh AS __value\nFROM (\n    SELECT 'Toàn quốc'::text AS ten_tinh, 'ALL'::text AS ma_tinh, 0 AS thu_tu\n    UNION ALL\n    SELECT ten_tinh::text, ma_tinh::text, 1\n    FROM c360.bi_dia_ban_tinh\n) s\nORDER BY thu_tu, __text;",
+            "rawQuery": true,
+            "rawSql": "SELECT ten_tinh AS __text, ma_tinh AS __value\nFROM (\n    SELECT 'Toàn quốc'::text AS ten_tinh, 'ALL'::text AS ma_tinh, 0 AS thu_tu\n    UNION ALL\n    SELECT ten_tinh::text, ma_tinh::text, 1\n    FROM c360.bi_dia_ban_tinh\n) s\nORDER BY thu_tu, __text;",
+            "refId": "SQLVariableQueryEditor-VariableQuery",
+            "sql": {
+              "columns": [
+                {
+                  "parameters": [
+                    {
+                      "name": "ten_tinh",
+                      "type": "functionParameter"
+                    }
+                  ],
+                  "type": "function"
+                },
+                {
+                  "parameters": [
+                    {
+                      "name": "ma_tinh",
+                      "type": "functionParameter"
+                    }
+                  ],
+                  "type": "function"
+                }
+              ],
+              "groupBy": [
+                {
+                  "property": {
+                    "type": "string"
+                  },
+                  "type": "groupBy"
+                }
+              ],
+              "orderBy": {
+                "property": {
+                  "name": "so_thuong_tru",
+                  "type": "string"
+                },
+                "type": "property"
+              },
+              "orderByDirection": "DESC"
+            },
+            "table": "c360.bi_dia_ban_tinh"
+          },
+          "refresh": 1,
+          "regex": "",
+          "regexApplyTo": "value",
+          "skipUrlSync": false,
+          "sort": 0,
+          "type": "query"
+        }
+      ]
+    },
+    "time": {
+      "from": "now-24h",
+      "to": "now"
+    },
+    "timepicker": {
+      "refresh_intervals": [
+        "5s",
+        "10s",
+        "30s",
+        "1m",
+        "5m",
+        "15m",
+        "30m",
+        "1h",
+        "2h",
+        "1d"
+      ]
+    },
+    "timezone": "browser",
+    "title": "C360 Gold · Chất lượng dữ liệu",
+    "uid": "c360-dq-gold",
+    "version": 3,
+    "weekStart": "monday"
+  }
+}

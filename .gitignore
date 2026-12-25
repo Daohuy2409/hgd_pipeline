@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+.api_keys.*
+*.log
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage

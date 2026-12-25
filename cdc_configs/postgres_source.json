@@ -1,0 +1,25 @@
+{
+  "name": "vss-source-connector",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "tasks.max": "1",
+    "plugin.name": "pgoutput",
+    "database.hostname": "postgres",
+    "database.port": "5432",
+    "database.user": "vss_admin",
+    "database.password": "${file:/run/secrets/postgres.properties:password}",
+    "database.dbname": "datahub",
+    "topic.prefix": "datahub",
+    "table.include.list": "vss.vss_ho_gd_nhankhau",
+    "publication.name": "dbz_nhankhau_pub",
+    "slot.name": "debezium_nhankhau_slot",
+    "snapshot.mode": "no_data",
+    "tombstones.on.delete": "true",
+    "decimal.handling.mode": "double",
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "key.converter.schemas.enable": "true",
+    "value.converter.schemas.enable": "true"
+  }
+}
+

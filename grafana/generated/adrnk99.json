@@ -1,0 +1,1217 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": 4376791685296128,
+  "liveNow": false,
+  "panels": [
+    {
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 1
+      },
+      "id": 100,
+      "title": "Tổng quan địa bàn đang chọn",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "ag44vd5cvssu8a"
+      },
+      "description": "Số công dân trong phạm vi địa bàn đang chọn.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixedColor",
+            "fixedColor": "#1E40AF"
+          },
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#1E40AF",
+                "value": null
+              }
+            ]
+          },
+          "unit": "locale"
+        }
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 1,
+        "w": 6,
+        "h": 4
+      },
+      "id": 101,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "horizontal",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "13.0.2",
+      "targets": [
+        {
+          "dataset": "datahub",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "ag44vd5cvssu8a"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH scope AS (\n  SELECT\n    CASE WHEN '$ma_tinh' = 'ALL' THEN k.tong_so_nguoi ELSE COALESCE(t.so_thuong_tru, 0) END AS tong_so,\n    CASE WHEN '$ma_tinh' = 'ALL' THEN k.so_co_cccd_12 ELSE COALESCE(t.so_co_cccd_12, 0) END AS cccd,\n    CASE WHEN '$ma_tinh' = 'ALL' THEN k.so_chi_co_cmnd_9 ELSE COALESCE(t.so_chi_cmnd_9, 0) END AS cmnd,\n    CASE WHEN '$ma_tinh' = 'ALL' THEN k.so_chua_co_dinh_danh ELSE COALESCE(t.so_chua_co_dd, 0) END AS chua_dd\n  FROM c360.bi_kpi_tong_hop k\n  LEFT JOIN c360.bi_dia_ban_tinh t ON t.ma_tinh = '$ma_tinh'\n)\nSELECT tong_so AS value FROM scope;",
+          "refId": "A"
+        }
+      ],
+      "title": "Tổng số công dân",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "ag44vd5cvssu8a"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixedColor",
+            "fixedColor": "#1E40AF"
+          },
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#1E40AF",
+                "value": null
+              }
+            ]
+          },
+          "unit": "locale"
+        }
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 1,
+        "w": 6,
+        "h": 4
+      },
+      "id": 102,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "horizontal",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "13.0.2",
+      "targets": [
+        {
+          "dataset": "datahub",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "ag44vd5cvssu8a"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH scope AS (\n  SELECT\n    CASE WHEN '$ma_tinh' = 'ALL' THEN k.tong_so_nguoi ELSE COALESCE(t.so_thuong_tru, 0) END AS tong_so,\n    CASE WHEN '$ma_tinh' = 'ALL' THEN k.so_co_cccd_12 ELSE COALESCE(t.so_co_cccd_12, 0) END AS cccd,\n    CASE WHEN '$ma_tinh' = 'ALL' THEN k.so_chi_co_cmnd_9 ELSE COALESCE(t.so_chi_cmnd_9, 0) END AS cmnd,\n    CASE WHEN '$ma_tinh' = 'ALL' THEN k.so_chua_co_dinh_danh ELSE COALESCE(t.so_chua_co_dd, 0) END AS chua_dd\n  FROM c360.bi_kpi_tong_hop k\n  LEFT JOIN c360.bi_dia_ban_tinh t ON t.ma_tinh = '$ma_tinh'\n)\nSELECT cccd AS value FROM scope;",
+          "refId": "A"
+        }
+      ],
+      "title": "Đã có CCCD 12 số",
+      "type": "stat",
+      "description": "Số công dân đã có số định danh 12 số trong phạm vi đang chọn."
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "ag44vd5cvssu8a"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixedColor",
+            "fixedColor": "#1E40AF"
+          },
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#1E40AF",
+                "value": null
+              }
+            ]
+          },
+          "unit": "locale"
+        }
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 1,
+        "w": 6,
+        "h": 4
+      },
+      "id": 103,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "horizontal",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "13.0.2",
+      "targets": [
+        {
+          "dataset": "datahub",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "ag44vd5cvssu8a"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH scope AS (\n  SELECT\n    CASE WHEN '$ma_tinh' = 'ALL' THEN k.tong_so_nguoi ELSE COALESCE(t.so_thuong_tru, 0) END AS tong_so,\n    CASE WHEN '$ma_tinh' = 'ALL' THEN k.so_co_cccd_12 ELSE COALESCE(t.so_co_cccd_12, 0) END AS cccd,\n    CASE WHEN '$ma_tinh' = 'ALL' THEN k.so_chi_co_cmnd_9 ELSE COALESCE(t.so_chi_cmnd_9, 0) END AS cmnd,\n    CASE WHEN '$ma_tinh' = 'ALL' THEN k.so_chua_co_dinh_danh ELSE COALESCE(t.so_chua_co_dd, 0) END AS chua_dd\n  FROM c360.bi_kpi_tong_hop k\n  LEFT JOIN c360.bi_dia_ban_tinh t ON t.ma_tinh = '$ma_tinh'\n)\nSELECT cmnd AS value FROM scope;",
+          "refId": "A"
+        }
+      ],
+      "title": "Chỉ có CMND 9 số",
+      "type": "stat",
+      "description": "Số công dân chưa có CCCD nhưng còn CMND 9 số."
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "ag44vd5cvssu8a"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixedColor",
+            "fixedColor": "#B45309"
+          },
+          "decimals": 0,
+          "max": 100,
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#B45309",
+                "value": null
+              }
+            ]
+          },
+          "unit": "locale"
+        }
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 1,
+        "w": 6,
+        "h": 4
+      },
+      "id": 104,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "horizontal",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "13.0.2",
+      "targets": [
+        {
+          "dataset": "datahub",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "ag44vd5cvssu8a"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH scope AS (\n  SELECT\n    CASE WHEN '$ma_tinh' = 'ALL' THEN k.tong_so_nguoi ELSE COALESCE(t.so_thuong_tru, 0) END AS tong_so,\n    CASE WHEN '$ma_tinh' = 'ALL' THEN k.so_co_cccd_12 ELSE COALESCE(t.so_co_cccd_12, 0) END AS cccd,\n    CASE WHEN '$ma_tinh' = 'ALL' THEN k.so_chi_co_cmnd_9 ELSE COALESCE(t.so_chi_cmnd_9, 0) END AS cmnd,\n    CASE WHEN '$ma_tinh' = 'ALL' THEN k.so_chua_co_dinh_danh ELSE COALESCE(t.so_chua_co_dd, 0) END AS chua_dd\n  FROM c360.bi_kpi_tong_hop k\n  LEFT JOIN c360.bi_dia_ban_tinh t ON t.ma_tinh = '$ma_tinh'\n)\nSELECT chua_dd AS value FROM scope;",
+          "refId": "A"
+        }
+      ],
+      "title": "Chưa có định danh",
+      "type": "stat",
+      "description": "Không có cả CCCD 12 số và CMND 9 số trong phạm vi đang chọn."
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 5,
+        "w": 24,
+        "h": 1
+      },
+      "id": 200,
+      "title": "Cơ cấu nhân khẩu và định danh",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "ag44vd5cvssu8a"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            }
+          },
+          "decimals": 0,
+          "unit": "locale"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CCCD 12 số"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#0F766E"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Chỉ CMND 9 số"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#1E40AF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Chưa có định danh"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#B45309"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 6,
+        "w": 8,
+        "h": 8
+      },
+      "id": 201,
+      "options": {
+        "displayLabels": [
+          "percent"
+        ],
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true,
+          "values": [
+            "value",
+            "percent"
+          ]
+        },
+        "pieType": "donut",
+        "reduceOptions": {
+          "calcs": [],
+          "fields": "",
+          "values": true
+        },
+        "sort": "desc",
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "13.0.2",
+      "targets": [
+        {
+          "dataset": "datahub",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "ag44vd5cvssu8a"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH scope AS (\n  SELECT\n    CASE WHEN '$ma_tinh' = 'ALL' THEN k.tong_so_nguoi ELSE COALESCE(t.so_thuong_tru, 0) END AS tong_so,\n    CASE WHEN '$ma_tinh' = 'ALL' THEN k.so_co_cccd_12 ELSE COALESCE(t.so_co_cccd_12, 0) END AS cccd,\n    CASE WHEN '$ma_tinh' = 'ALL' THEN k.so_chi_co_cmnd_9 ELSE COALESCE(t.so_chi_cmnd_9, 0) END AS cmnd,\n    CASE WHEN '$ma_tinh' = 'ALL' THEN k.so_chua_co_dinh_danh ELSE COALESCE(t.so_chua_co_dd, 0) END AS chua_dd\n  FROM c360.bi_kpi_tong_hop k\n  LEFT JOIN c360.bi_dia_ban_tinh t ON t.ma_tinh = '$ma_tinh'\n)\nSELECT 'CCCD 12 số' AS loai_giay_to, cccd AS so_nguoi FROM scope\nUNION ALL SELECT 'Chỉ CMND 9 số', cmnd FROM scope\nUNION ALL SELECT 'Chưa có định danh', chua_dd FROM scope;",
+          "refId": "A"
+        }
+      ],
+      "title": "Cơ cấu giấy tờ định danh · ${ma_tinh:text}",
+      "type": "piechart",
+      "description": "Áp dụng phạm vi địa bàn đang chọn."
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "ag44vd5cvssu8a"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "fillOpacity": 85,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineWidth": 1,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "decimals": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#15803D",
+                "value": 0
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Nam"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#172554"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Nữ"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#0F766E"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Khác"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#64748B"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 6,
+        "w": 16,
+        "h": 8
+      },
+      "id": 203,
+      "options": {
+        "barRadius": 0.08,
+        "barWidth": 0.72,
+        "fullHighlight": false,
+        "groupWidth": 0.72,
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "orientation": "vertical",
+        "showValue": "never",
+        "stacking": "none",
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "xTickLabelRotation": 0,
+        "xTickLabelSpacing": 0
+      },
+      "pluginVersion": "13.0.2",
+      "targets": [
+        {
+          "dataset": "datahub",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "ag44vd5cvssu8a"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT\n              CASE thu_tu\n                WHEN 0 THEN 'Chưa XĐ'\n                WHEN 1 THEN '<15 tuổi'\n                WHEN 2 THEN '15–18 tuổi'\n                WHEN 3 THEN '19–60 tuổi'\n                WHEN 4 THEN '>60 tuổi'\n                ELSE nhom_tuoi\n              END AS \"Nhóm tuổi\",\n              so_nam AS \"Nam\",\n              so_nu AS \"Nữ\",\n              so_khac AS \"Khác\"\n            FROM c360.bi_nhom_tuoi_gioi_tinh\n            ORDER BY thu_tu;",
+          "refId": "A"
+        }
+      ],
+      "title": "Nhóm tuổi và giới tính · Toàn quốc",
+      "type": "barchart",
+      "description": "Mart nhóm tuổi hiện có grain toàn quốc; không áp dụng bộ lọc tỉnh."
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 14,
+        "w": 24,
+        "h": 1
+      },
+      "id": 210,
+      "title": "Dân tộc và địa bàn cư trú",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "ag44vd5cvssu8a"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            }
+          },
+          "decimals": 0,
+          "unit": "locale"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Kinh"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#1E40AF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Dân tộc thiểu số"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#0F766E"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Chưa xác định"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#64748B"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 15,
+        "w": 8,
+        "h": 8
+      },
+      "id": 202,
+      "options": {
+        "displayLabels": [
+          "percent"
+        ],
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true,
+          "values": [
+            "value",
+            "percent"
+          ]
+        },
+        "pieType": "donut",
+        "reduceOptions": {
+          "calcs": [],
+          "fields": "",
+          "values": true
+        },
+        "sort": "desc",
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "13.0.2",
+      "targets": [
+        {
+          "dataset": "datahub",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "ag44vd5cvssu8a"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT 'Kinh' AS nhom, so_kinh AS so_nguoi FROM c360.bi_kpi_tong_hop\n            UNION ALL\n            SELECT 'Dân tộc thiểu số', so_dan_toc_thieu_so FROM c360.bi_kpi_tong_hop\n            UNION ALL\n            SELECT 'Chưa xác định', so_dan_toc_chua_xac_dinh FROM c360.bi_kpi_tong_hop;",
+          "refId": "A"
+        }
+      ],
+      "title": "Cơ cấu nhóm dân tộc · Toàn quốc",
+      "type": "piechart",
+      "description": "Mart dân tộc tổng hợp toàn quốc; không áp dụng bộ lọc tỉnh."
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "ag44vd5cvssu8a"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixedColor",
+            "fixedColor": "#0F766E"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "fillOpacity": 85,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineWidth": 1,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "decimals": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#15803D",
+                "value": 0
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 15,
+        "w": 8,
+        "h": 8
+      },
+      "id": 204,
+      "options": {
+        "barRadius": 0.08,
+        "barWidth": 0.72,
+        "fullHighlight": false,
+        "groupWidth": 0.72,
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "orientation": "horizontal",
+        "showValue": "always",
+        "stacking": "none",
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "xTickLabelRotation": 0,
+        "xTickLabelSpacing": 0
+      },
+      "pluginVersion": "13.0.2",
+      "targets": [
+        {
+          "dataset": "datahub",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "ag44vd5cvssu8a"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT ten_dan_toc AS \"Dân tộc\", so_nguoi AS \"Số công dân\"\n            FROM c360.bi_dan_toc_thieu_so\n            ORDER BY so_nguoi DESC\n            LIMIT 15;",
+          "refId": "A"
+        }
+      ],
+      "title": "Top dân tộc thiểu số · Toàn quốc",
+      "type": "barchart",
+      "description": "Top nhóm dân tộc thiểu số theo tổng số người trên toàn quốc."
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "ag44vd5cvssu8a"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "fillOpacity": 85,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineWidth": 1,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "decimals": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#15803D",
+                "value": 0
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Đã có CCCD 12 số"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#1E40AF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Chưa có CCCD 12 số"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#0284C7"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 15,
+        "w": 8,
+        "h": 8
+      },
+      "id": 206,
+      "options": {
+        "barRadius": 0.08,
+        "barWidth": 0.72,
+        "fullHighlight": false,
+        "groupWidth": 0.72,
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "orientation": "horizontal",
+        "showValue": "never",
+        "stacking": "normal",
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "xTickLabelRotation": 0,
+        "xTickLabelSpacing": 0
+      },
+      "pluginVersion": "13.0.2",
+      "targets": [
+        {
+          "dataset": "datahub",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "ag44vd5cvssu8a"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT\n  CASE WHEN '$ma_tinh' = 'ALL' THEN ten_xa || ' · ' || ma_tinh ELSE ten_xa END AS \"Xã / Phường\",\n  so_co_cccd_12 AS \"Đã có CCCD 12 số\",\n  (so_cong_dan - so_co_cccd_12) AS \"Chưa có CCCD 12 số\"\nFROM c360.bi_dia_ban_xa\nWHERE '$ma_tinh' = 'ALL' OR ma_tinh = '$ma_tinh'\nORDER BY so_cong_dan DESC\nLIMIT 15;",
+          "refId": "A"
+        }
+      ],
+      "title": "Top xã/phường · ${ma_tinh:text}",
+      "type": "barchart",
+      "description": "Top 15 xã/phường theo số công dân; khi chọn Toàn quốc, kết quả xếp hạng trên tất cả địa bàn."
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "ag44vd5cvssu8a"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "fillOpacity": 85,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineWidth": 1,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "decimals": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#15803D",
+                "value": 0
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Đã có CCCD 12 số"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#0F766E"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Chỉ CMND 9 số"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#1E40AF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Chưa có định danh"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#B45309"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 23,
+        "w": 24,
+        "h": 9
+      },
+      "id": 205,
+      "options": {
+        "barRadius": 0.08,
+        "barWidth": 0.72,
+        "fullHighlight": false,
+        "groupWidth": 0.72,
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "orientation": "horizontal",
+        "showValue": "never",
+        "stacking": "normal",
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "xTickLabelRotation": 0,
+        "xTickLabelSpacing": 0
+      },
+      "pluginVersion": "13.0.2",
+      "targets": [
+        {
+          "dataset": "datahub",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "ag44vd5cvssu8a"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT\n              ten_tinh AS \"Tỉnh / Thành phố\",\n              so_co_cccd_12 AS \"Đã có CCCD 12 số\",\n              so_chi_cmnd_9 AS \"Chỉ CMND 9 số\",\n              so_chua_co_dd AS \"Chưa có định danh\"\n            FROM c360.bi_dia_ban_tinh\n            ORDER BY so_thuong_tru DESC;",
+          "refId": "A"
+        }
+      ],
+      "title": "Tình trạng định danh theo tỉnh/thành phố",
+      "type": "barchart",
+      "description": "Bảng so sánh tất cả tỉnh/thành phố; dùng để nhận diện địa bàn cần ưu tiên."
+    }
+  ],
+  "preload": false,
+  "refresh": "1m",
+  "schemaVersion": 42,
+  "templating": {
+    "list": [
+      {
+        "allowCustomValue": true,
+        "current": {
+          "selected": true,
+          "text": "Toàn quốc",
+          "value": "ALL"
+        },
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "ag44vd5cvssu8a"
+        },
+        "definition": "SELECT ten_tinh AS __text, ma_tinh AS __value\r\nFROM c360.bi_dia_ban_tinh\r\nORDER BY so_thuong_tru DESC;",
+        "hide": 0,
+        "includeAll": false,
+        "multi": false,
+        "name": "ma_tinh",
+        "options": [],
+        "query": {
+          "dataset": "datahub",
+          "editorMode": "code",
+          "format": "table",
+          "meta": {
+            "textField": "__text",
+            "valueField": "__value"
+          },
+          "query": "SELECT ten_tinh AS __text, ma_tinh AS __value\nFROM (\n    SELECT 'Toàn quốc'::text AS ten_tinh, 'ALL'::text AS ma_tinh, 0 AS thu_tu\n    UNION ALL\n    SELECT ten_tinh::text, ma_tinh::text, 1\n    FROM c360.bi_dia_ban_tinh\n) s\nORDER BY thu_tu, __text;",
+          "rawQuery": true,
+          "rawSql": "SELECT ten_tinh AS __text, ma_tinh AS __value\nFROM (\n    SELECT 'Toàn quốc'::text AS ten_tinh, 'ALL'::text AS ma_tinh, 0 AS thu_tu\n    UNION ALL\n    SELECT ten_tinh::text, ma_tinh::text, 1\n    FROM c360.bi_dia_ban_tinh\n) s\nORDER BY thu_tu, __text;",
+          "refId": "SQLVariableQueryEditor-VariableQuery",
+          "sql": {
+            "columns": [
+              {
+                "parameters": [
+                  {
+                    "name": "ten_tinh",
+                    "type": "functionParameter"
+                  }
+                ],
+                "type": "function"
+              },
+              {
+                "parameters": [
+                  {
+                    "name": "ma_tinh",
+                    "type": "functionParameter"
+                  }
+                ],
+                "type": "function"
+              }
+            ],
+            "groupBy": [
+              {
+                "property": {
+                  "type": "string"
+                },
+                "type": "groupBy"
+              }
+            ],
+            "orderBy": {
+              "property": {
+                "name": "so_thuong_tru",
+                "type": "string"
+              },
+              "type": "property"
+            },
+            "orderByDirection": "DESC"
+          },
+          "table": "c360.bi_dia_ban_tinh"
+        },
+        "refresh": 1,
+        "regex": "",
+        "regexApplyTo": "value",
+        "skipUrlSync": false,
+        "sort": 0,
+        "type": "query",
+        "label": "Phạm vi địa bàn",
+        "description": "Chọn Toàn quốc hoặc một tỉnh/thành phố để lọc các chỉ tiêu có hỗ trợ địa bàn."
+      }
+    ]
+  },
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "timepicker": {
+    "refresh_intervals": [
+      "5s",
+      "10s",
+      "30s",
+      "1m",
+      "5m",
+      "15m",
+      "30m",
+      "1h",
+      "2h",
+      "1d"
+    ]
+  },
+  "timezone": "browser",
+  "title": "C360 Gold · Thông tin cá nhân & Nhân khẩu",
+  "uid": "adrnk99",
+  "version": 22,
+  "description": "Dashboard khai thác nhân khẩu, giấy tờ định danh, dân tộc và địa bàn từ các BI mart Gold. Phạm vi của từng panel được ghi rõ để tránh trộn số liệu địa bàn với số liệu toàn quốc.",
+  "tags": [
+    "c360",
+    "gold",
+    "nhan-khau",
+    "dinh-danh"
+  ],
+  "links": [
+    {
+      "asDropdown": false,
+      "icon": "dashboard",
+      "includeVars": true,
+      "keepTime": true,
+      "targetBlank": false,
+      "title": "Thông tin cá nhân",
+      "tooltip": "Nhân khẩu, định danh và địa bàn",
+      "type": "link",
+      "url": "/d/adrnk99/thong-tin-ca-nhan-gold"
+    },
+    {
+      "asDropdown": false,
+      "icon": "check-circle",
+      "includeVars": true,
+      "keepTime": true,
+      "targetBlank": false,
+      "title": "Chất lượng dữ liệu",
+      "tooltip": "DQ flags, tỷ lệ sạch và xếp hạng địa bàn",
+      "type": "link",
+      "url": "/d/c360-dq-gold/chat-luong-du-lieu-c360"
+    },
+    {
+      "asDropdown": false,
+      "icon": "heartbeat",
+      "includeVars": false,
+      "keepTime": true,
+      "targetBlank": false,
+      "title": "Giám sát đồng bộ",
+      "tooltip": "Queue, micro-batch và đối soát ba tầng",
+      "type": "link",
+      "url": "/d/c360-sync-gold/giam-sat-dong-bo-c360"
+    }
+  ],
+  "weekStart": "monday"
+}

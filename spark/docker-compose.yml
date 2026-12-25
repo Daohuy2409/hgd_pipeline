@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  spark-job:
+    image: apache/spark:3.5.0-python3
+    container_name: spark-job
+    restart: unless-stopped
+    user: root
+    environment:
+      - SPARK_MODE=local
+    volumes:
+      - ./apps:/opt/spark/apps
+      - ./jars:/opt/spark/jars-extra
+    ports:
+      - "4040:4040"  # Spark Application Web UI (xem stages, DAG, tasks trực tiếp)
+    networks:
+      - datahub_network
+    command: ["sleep", "infinity"]
+
+networks:
+  datahub_network:
+    external: true
+    name: datahub-infra_default
+
